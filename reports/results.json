@@ -1,0 +1,14 @@
+{
+  "Poisson deviance": {
+    "Null (average frequency)": 0.63,
+    "Poisson GLM": 0.5985,
+    "GBM (Poisson loss)": 0.5781
+  },
+  "Gini (claim counts)": {
+    "Null (average frequency)": 0.0,
+    "Poisson GLM": 0.2786,
+    "GBM (Poisson loss)": 0.3335
+  },
+  "Pure-premium GLM Gini (claim cost)": 0.2636,
+  "GBM trees": 240
+}

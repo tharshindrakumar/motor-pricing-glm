@@ -39,11 +39,29 @@ The pure-premium GLM (frequency × severity) has a Gini of 0.264 on capped claim
 
 Sorted by how much the GBM disagrees with the GLM, actual claim frequency follows the GBM, not the GLM: the GBM's extra signal is real.
 
+## Extensions: interactions, Tweedie, large losses, cross-validation, quote app
+
+[`03_next_steps`](notebooks/03_next_steps.ipynb), same seed and split as above.
+
+| Model (test set) | Poisson deviance | Gini |
+| --- | ---: | ---: |
+| Poisson GLM | 0.5985 | 0.279 |
+| + top 3 GBM-suggested interactions (all with vehicle brand) | 0.5939 | 0.285 |
+| GBM | 0.5781 | 0.334 |
+
+- **Interactions close about 11% of the Gini gap.** Chosen by Friedman's H-statistic on the GBM. Vehicle age × brand does the work; brand × fuel scores highest on H but lowers the test Gini by itself.
+- **5-fold cross-validation** (interaction selection repeated inside each fold): Gini GLM 0.282, GLM + interactions 0.290, GBM 0.339 (fold sd about 0.006). The GBM leads in every fold; the gap narrows from 0.057 to 0.049. Most of the GBM's edge is not pairwise interactions (finer main-effect shapes are the untested suspect).
+- **Tweedie GLM on pure premium** (p = 1.8, top of the grid tried): Gini on capped claim cost 0.318 vs 0.264 for frequency × severity. Caveat: it treats the 26% of claims with no recorded amount as zero cost.
+- **Large-loss loading:** €643 per claim above the €34,387 cap (95% bootstrap interval €310–€1,181; test claims came in at €302). Very uncertain, so a placeholder for reinsurance or industry data.
+- **Quote app:** `streamlit run app/quote_app.py` prices a policy as frequency (with interactions) × (capped severity + loading), from `reports/quote_model.json` (written by the notebook; reproduces statsmodels exactly).
+
+![Cross-validated Gini](reports/figures/03_cv_gini.png)
+
 ## Limitations and next steps
 
-- Severity has a weak signal and a heavy tail; large claims are capped rather than modelled.
-- One train–test split; cross-validation would show how stable the Gini gap is.
-- Next: add GBM-suggested interactions to the GLM, try a Tweedie GLM on pure premium, add a large-loss loading, and build a small quote app on top of the GLM.
+- Severity has a weak signal; the large-loss loading rests on a few dozen claims.
+- 26% of claims have no amount in the data, which affects Tweedie and the calibration of any cost model.
+- Next: close the rest of the GBM gap with finer main effects (splines on bonus-malus, driver age, density), extend the Tweedie power grid past 1.8, and set the large-loss loading from external data.
 
 ## Run it
 
@@ -53,14 +71,15 @@ pip install -r requirements.txt
 python -m src.download_data
 ```
 
-Then run the notebooks in `notebooks/` in order. Every random step uses the seed in `src/config.py`, so results reproduce exactly.
+Then run the notebooks in `notebooks/` in order (`03_next_steps` takes about 20 minutes; it fits many GLMs and a 5-fold CV). Every random step uses the seed in `src/config.py`, so results reproduce exactly.
 
 ## Repository layout
 
 ```
 data/raw/          downloaded data (git-ignored)
 data/processed/    cleaned data (git-ignored)
-notebooks/         01_explore.ipynb, 02_model.ipynb
-src/               config (seed, paths) and the download script
-reports/           results.json and figures
+notebooks/         01_explore.ipynb, 02_model.ipynb, 03_next_steps.ipynb
+src/               config (seed, paths), download script, pricing.py (models, H-statistic, quote)
+app/               quote_app.py (Streamlit)
+reports/           results.json, results_next_steps.json, quote_model.json and figures
 ```

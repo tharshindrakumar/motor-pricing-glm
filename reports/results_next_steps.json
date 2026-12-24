@@ -1,0 +1,240 @@
+{
+  "baseline_test": {
+    "Poisson GLM": {
+      "Poisson deviance": 0.5985,
+      "Gini": 0.2786,
+      "Parameters / trees": 51
+    },
+    "GBM": {
+      "Poisson deviance": 0.5781,
+      "Gini": 0.3335,
+      "Parameters / trees": 240
+    }
+  },
+  "interaction_table_test": {
+    "Poisson GLM (baseline)": {
+      "Poisson deviance": 0.59854,
+      "Gini": 0.27863,
+      "Parameters": 51.0,
+      "Share of Gini gap closed": 0.0
+    },
+    "+ VehBrand \u00d7 VehGas": {
+      "Poisson deviance": 0.59811,
+      "Gini": 0.2753,
+      "Parameters": 61.0,
+      "Share of Gini gap closed": -0.0608
+    },
+    "+ VehAgeG \u00d7 VehBrand": {
+      "Poisson deviance": 0.59408,
+      "Gini": 0.28374,
+      "Parameters": 111.0,
+      "Share of Gini gap closed": 0.09297
+    },
+    "+ VehPowerG \u00d7 VehBrand  (= top 3)": {
+      "Poisson deviance": 0.5939,
+      "Gini": 0.28455,
+      "Parameters": 161.0,
+      "Share of Gini gap closed": 0.10766
+    },
+    "top 3 + DrivAgeG \u00d7 BonusMalusC": {
+      "Poisson deviance": 0.59363,
+      "Gini": 0.28486,
+      "Parameters": 167.0,
+      "Share of Gini gap closed": 0.1134
+    },
+    "GBM": {
+      "Poisson deviance": 0.57812,
+      "Gini": 0.33355,
+      "Parameters": 240.0,
+      "Share of Gini gap closed": 1.0
+    }
+  },
+  "h_stat_top10": [
+    {
+      "a": "VehBrand",
+      "b": "VehGas",
+      "H2": 0.5936
+    },
+    {
+      "a": "VehAge",
+      "b": "VehBrand",
+      "H2": 0.2623
+    },
+    {
+      "a": "VehPower",
+      "b": "VehBrand",
+      "H2": 0.2159
+    },
+    {
+      "a": "DrivAge",
+      "b": "Region",
+      "H2": 0.1573
+    },
+    {
+      "a": "VehBrand",
+      "b": "Region",
+      "H2": 0.1525
+    },
+    {
+      "a": "logDensity",
+      "b": "Region",
+      "H2": 0.1292
+    },
+    {
+      "a": "logDensity",
+      "b": "VehBrand",
+      "H2": 0.0832
+    },
+    {
+      "a": "DrivAge",
+      "b": "VehBrand",
+      "H2": 0.0787
+    },
+    {
+      "a": "VehPower",
+      "b": "Region",
+      "H2": 0.0641
+    },
+    {
+      "a": "VehPower",
+      "b": "VehGas",
+      "H2": 0.0547
+    }
+  ],
+  "tweedie": {
+    "power": 1.8,
+    "validation_gini_by_power": {
+      "1.2": 0.2927,
+      "1.4": 0.296,
+      "1.6": 0.2991,
+      "1.8": 0.3019
+    },
+    "gross_up": 1.363,
+    "table": {
+      "Frequency \u00d7 severity GLM": {
+        "Gini on claim cost": 0.2636,
+        "Tweedie deviance": 29.9329,
+        "Predicted \u00f7 actual (capped cost, claims with amount)": 1.3768
+      },
+      "Frequency (+ interactions) \u00d7 severity": {
+        "Gini on claim cost": 0.2676,
+        "Tweedie deviance": 29.9472,
+        "Predicted \u00f7 actual (capped cost, claims with amount)": 1.3787
+      },
+      "Tweedie GLM (p = 1.8)": {
+        "Gini on claim cost": 0.3183,
+        "Tweedie deviance": 29.4634,
+        "Predicted \u00f7 actual (capped cost, claims with amount)": 1.3876
+      }
+    }
+  },
+  "large_loss": {
+    "cap_eur": 34387.0,
+    "excess_per_claim_eur": 643.0,
+    "ci95_eur": [
+      309.6,
+      1181.2
+    ],
+    "pct_of_avg_capped_claim": 0.3789,
+    "test_excess_per_claim_eur": 302.3
+  },
+  "cv": {
+    "gini_mean": {
+      "Poisson GLM": 0.2819,
+      "GLM + interactions": 0.2897,
+      "GBM": 0.3388
+    },
+    "gini_sd": {
+      "Poisson GLM": 0.006,
+      "GLM + interactions": 0.0063,
+      "GBM": 0.0068
+    },
+    "deviance_mean": {
+      "Poisson GLM": 0.59328,
+      "GLM + interactions": 0.58785,
+      "GBM": 0.5715
+    },
+    "gap_mean": {
+      "GBM \u2212 GLM": 0.0569,
+      "GBM \u2212 (GLM + interactions)": 0.0491,
+      "Interactions' gain": 0.0078
+    },
+    "gap_sd": {
+      "GBM \u2212 GLM": 0.0035,
+      "GBM \u2212 (GLM + interactions)": 0.003,
+      "Interactions' gain": 0.0039
+    },
+    "pairs_by_fold": [
+      [
+        [
+          "VehBrand",
+          "VehGas"
+        ],
+        [
+          "VehPowerG",
+          "VehBrand"
+        ],
+        [
+          "VehAgeG",
+          "VehBrand"
+        ]
+      ],
+      [
+        [
+          "VehBrand",
+          "VehGas"
+        ],
+        [
+          "VehAgeG",
+          "VehBrand"
+        ],
+        [
+          "VehPowerG",
+          "VehBrand"
+        ]
+      ],
+      [
+        [
+          "VehBrand",
+          "VehGas"
+        ],
+        [
+          "VehAgeG",
+          "VehBrand"
+        ],
+        [
+          "VehPowerG",
+          "VehBrand"
+        ]
+      ],
+      [
+        [
+          "VehPowerG",
+          "VehBrand"
+        ],
+        [
+          "VehAgeG",
+          "VehBrand"
+        ],
+        [
+          "VehBrand",
+          "VehGas"
+        ]
+      ],
+      [
+        [
+          "VehBrand",
+          "VehGas"
+        ],
+        [
+          "VehPowerG",
+          "VehBrand"
+        ],
+        [
+          "VehAgeG",
+          "VehBrand"
+        ]
+      ]
+    ]
+  }
+}
